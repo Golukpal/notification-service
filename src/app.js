@@ -1,4 +1,5 @@
 const express = require("express");
+const notificationRoutes = require("./routes/notification.routes");
 
 const app = express();
 
@@ -10,5 +11,7 @@ app.get("/health", (req, res) => {
     message: "Notification Service is running",
   });
 });
+
+app.use("/api/v1/notifications", notificationRoutes);
 
 module.exports = app;
